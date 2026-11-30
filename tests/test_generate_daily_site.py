@@ -239,6 +239,14 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(change_type, "官网已正式延期")
         self.assertEqual(key_dates, "2026-06-07 / 2026-06-14 / 2026-06-20")
 
+    def test_extract_trend_card_data_accepts_a_titled_sentence(self) -> None:
+        trend = extract_trend_card_data(
+            "`WAICY 全球交件已过`。截止为 `2026-11-30 06:00`，"
+            "赛程如下：`2026-12-02` 公布答辩安排。"
+        )
+
+        self.assertEqual(trend, ("WAICY 全球交件", "已过", "2026-11-30 06:00 / 2026-12-02"))
+
 
 class CliTests(unittest.TestCase):
     def test_cli_builds_site_for_current_project(self) -> None:
